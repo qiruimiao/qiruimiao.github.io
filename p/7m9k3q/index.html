@@ -136,6 +136,45 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 .song .remove{font-size:20px}
 #musicBox button:focus-visible{outline-offset:0}
 @media(max-height:580px){#musicBox .vinyl{display:none}#musicBox{max-height:95dvh}#musicBox .bar{position:static}}
+#book.sealed>header,#book.sealed>footer,#book.sealed>#stage{visibility:hidden;pointer-events:none}
+#book.sealed.hasError>#stage{visibility:visible;pointer-events:auto}
+#intro{display:grid;position:absolute;inset:0;place-items:center;z-index:6;pointer-events:none}
+#unseal{display:flex;flex-direction:column;align-items:center;gap:clamp(29px,6vh,62px);width:min(84vw,584px,94vh);width:min(84vw,584px,94dvh);border-radius:8px;pointer-events:auto;user-select:none}
+.airmail{position:relative;display:block;width:100%;aspect-ratio:1.64;transform:rotate(-3deg);border-radius:1.6% 1.6% 1.4% 1.4%;box-shadow:0 2px 2px #734d372e,0 8px 14px #40526a1a,0 21px 38px -12px #253c5e52;background:repeating-linear-gradient(125deg,#d9776a 0 2.2%,#fff8e7 2.2% 4.4%,#6386ac 4.4% 6.6%,#fff8e7 6.6% 8.8%);transition:transform .3s}
+.pocket{position:absolute;inset:2.9% 1.8%;border-radius:2px;background:#decbad;perspective:1200px}
+.pocket>span{position:absolute;display:block}
+.insideLetter{inset:4% 5% 7%;background:#fffef9;border-radius:4px;box-shadow:0 -2px 8px #73593821;z-index:1}
+.insideLetter svg{height:36%;margin-top:2%}
+.sideFold,.bottomFold{inset:0}
+.sideFold{z-index:2;background:linear-gradient(90deg,#fbf2e1,#eddfc8 46%,#fdf6e9);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.bottomFold{z-index:3;filter:drop-shadow(0 -1px 1px #a58a633d)}
+.bottomFold:before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#f6ead8,#fffbf0 80%);clip-path:polygon(0 100%,0 99%,48% 37%,52% 37%,100% 99%,100% 100%)}
+.lid{inset:0 0 43%;transform-origin:50% 0;z-index:5;filter:drop-shadow(0 3px 2px #785c3d38)}
+.lidPaper{position:absolute;inset:0;background:linear-gradient(172deg,#fffcf0 0%,#fff8e7 70%,#f5e7cf);clip-path:polygon(0 0,100% 0,100% 1%,52% 96%,51% 97.3%,50% 97.8%,49% 97.3%,48% 96%,0 1%)}
+.postage{position:absolute;top:5%;right:1.8%;width:26%;filter:drop-shadow(0 1px 1px #65532d27)}
+.pocket .seal{width:14.5%;aspect-ratio:1;left:42.75%;top:54%;transform:translateY(-50%) rotate(-9deg);z-index:6;border-radius:53% 46% 48% 52%/46% 51% 47% 53%;display:grid;place-items:center;background:linear-gradient(140deg,#f39a83,#c15049 80%);box-shadow:inset 1px 2px 2px #fff9,inset 0 -2px 3px #9833308c,0 3px 4px #6e3e374d}
+.seal:before{position:absolute;inset:9%;border-radius:50%;content:"";box-shadow:inset 1px 1px 3px #8f342f85,0 1px 1px #ffd7bc;background:#db6c5f}
+.seal svg{position:relative;width:51%;filter:drop-shadow(0 1px 1px #9d372f)}
+.pocket .recipient{left:13%;width:76%;top:70%;display:flex;justify-content:center;align-items:center;z-index:4;transform:rotate(-.5deg)}
+.recipient svg{width:10%;flex:none;transform:translateY(-4%)}
+.recipient img{width:90%;height:auto}
+.recipient:after{content:'';position:absolute;bottom:-5%;left:-1%;right:2%;height:1px;background:#92765445;transform:rotate(.4deg)}
+.pocket:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:7;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.38' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+.openText{font:500 clamp(17px,2.35vw,21px)/1.4 'Hannotate SC','Kaiti SC',serif;letter-spacing:.085em;border-radius:40px;background:#fffdf5;padding:.55em 1.45em .6em;box-shadow:0 2px 1px #37435a24,0 5px 15px #243e5e13;display:flex;align-items:center;gap:.45em}
+.openText span{font:1.4em/1 system-ui,sans-serif;color:#cc534c}
+@media(hover:hover){#unseal:not(:disabled):hover .airmail{transform:rotate(-1.6deg) translateY(-4px)}}
+#unseal:disabled{opacity:1;pointer-events:none}
+.opening .openText{opacity:0;transition:opacity .2s}
+.opening .seal{opacity:0;translate:0 -22%;transition:opacity .18s,translate .2s}
+.opening .lid{animation:liftLid .58s .08s ease-in-out forwards}
+.opening .postage{opacity:0;transition:opacity 0s .36s}
+.opening .insideLetter{transform:translateY(-42%);transition:transform .5s .44s cubic-bezier(.2,.6,.2,1)}
+.opening .airmail{animation:slipOut .36s .94s ease-in forwards}
+@keyframes liftLid{0%{transform:rotateX(0);z-index:5}49%{z-index:5}50%{z-index:0}100%{transform:rotateX(179deg);z-index:0}}
+@keyframes slipOut{to{opacity:0;transform:translateY(12%) rotate(0) scale(.97)}}
+#book.unwrapped>header,#book.unwrapped>footer,#book.unwrapped>#stage{animation:revealBook .45s ease-out both}
+@keyframes revealBook{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.opening *,#book.unwrapped>header,#book.unwrapped>footer,#book.unwrapped>#stage{animation:none!important}}
 </style>
 </head>
 <body>
@@ -153,12 +192,42 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 <symbol id="star" viewBox="0 0 40 48"><path d="M19 3Q18 20 3 24Q19 24 20 45Q21 25 38 23Q22 21 19 3Z" fill="#ffda75" stroke="#b2873f"/></symbol>
 </defs>
 </svg>
-<main>
+<main id="book" class="sealed">
 <div class="sky" aria-hidden="true">
 <svg class="plane" viewBox="0 0 300 190"><path d="M-10 146Q91 191 109 122C122 67 61 86 87 118Q125 160 203 71" stroke-dasharray="6 9" stroke-width="2.5"/><g stroke-width="2.6"><path d="M173 44L285 12 249 100 224 71 204 86 204 60Z" fill="#fffdf8"/><path d="M204 85L204 60 285 12 218 63Z" fill="#96b3cf"/><path d="M218 63L228 76"/></g></svg>
 <svg class="stars" viewBox="0 0 100 100"><use href="#star" width="47" height="63" x="7" y="25"/><use href="#star" width="26" height="38" x="62" y="3"/><path d="M76 65v15m-7-9 14 2" stroke-width="3"/></svg>
 <svg class="cloud" viewBox="0 0 180 110"><path fill="#fffefa" stroke-width="2.5" d="M36 80C-2 81 2 40 36 42C37 5 96-4 106 41C128 19 151 40 147 53C179 54 180 82 147 82Z"/><path d="M63 96h44m14 0h11" stroke-width="2.5"/></svg>
 <svg class="hearts" viewBox="0 0 90 90"><use href="#heart" width="58" height="53" x="9" y="22" transform="rotate(-25 38 48)"/><path d="M59 24l3-14m6 19L81 18m-8 21 12-2" stroke-width="3.5"/></svg>
+</div>
+<div id="intro" hidden>
+ <button type="button" id="unseal" aria-label="♡ 拆开这封信" aria-describedby="addressee">
+  <span class="airmail">
+   <span class="pocket">
+    <span class="insideLetter" aria-hidden="true"><svg viewBox="0 0 84 86"><use href="#ghost"/></svg></span>
+    <span class="sideFold"></span>
+    <span class="bottomFold"></span>
+    <span class="lid" aria-hidden="true">
+     <span class="lidPaper"></span>
+     <svg class="postage" viewBox="0 0 185 106">
+      <g transform="rotate(8 133 51)">
+       <rect x="94" y="8" width="79" height="89" rx="2" fill="#fffef6" stroke="#fffef6" stroke-width="7" stroke-dasharray="2 7"/>
+       <rect x="99" y="13" width="69" height="79" fill="#cfe3f5" stroke="#6382a4"/>
+       <use href="#ghost" x="103" y="22" width="61" height="62"/>
+      </g>
+      <g stroke="#587799" opacity=".7" stroke-width="2.3">
+       <path d="M7 44c33-16 58 15 99 0m-99 10c33-16 58 15 99 0m-99 10c33-16 58 15 99 0"/>
+      </g>
+     </svg>
+    </span>
+    <span class="seal" aria-hidden="true"><svg viewBox="0 0 40 36"><path fill="#ffe9d1" stroke="none" d="M20 33C15 27 1 20 2 11 3 1 14 0 20 10 26 0 37 1 38 11 39 20 26 28 20 33Z"/></svg></span>
+    <span class="recipient">
+     <svg aria-hidden="true" viewBox="0 0 96 93"><path stroke-width="5.2" d="M7 20Q36 12 68 15M40 18Q34 41 31 77M75 37C56 36 44 77 63 76C79 76 95 38 75 37Z"/></svg>
+     <img id="addressee" alt="">
+    </span>
+   </span>
+  </span>
+  <span class="openText"><span>♡</span> 拆开这封信</span>
+ </button>
 </div>
 <header>
 <button id="all" class="round" aria-label="全部照片" title="全部照片" disabled><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg></button>
@@ -219,6 +288,32 @@ const packed=null, secret=null || location.hash.slice(1)
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),v=>v.charCodeAt(0))
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const encoder=new TextEncoder(),cache=new Map()
+const book=$('book'),intro=$('intro'),unseal=$('unseal')
+let sealed=true,opening=false
+function prepareLetter(){
+ if(!sealed||opening)return
+ book.classList.toggle('hasError',false)
+ const name=$('addressee')
+ name.alt='To '+album.data[0].text
+ name.src=$('writing').src
+ intro.hidden=false
+}
+unseal.onclick=()=>{
+ if(!ready||!sealed||opening)return
+ opening=true
+ unseal.disabled=true
+ intro.classList.toggle('opening',true)
+ function reveal(){
+  intro.hidden=true
+  sealed=false
+  book.classList.toggle('sealed',false)
+  book.classList.toggle('unwrapped',true)
+  layout()
+  deck.focus({preventScroll:true})
+ }
+ if(reduce.matches)reveal()
+ else setTimeout(reveal,1290)
+}
 let key,album,idx=0,seq=0,back=false,ready=false,target=0
 async function read(name){
  let bytes
@@ -240,6 +335,7 @@ function group(n){
  return cache.get(k)
 }
 function notice(s,retry){
+ if(sealed)book.classList.toggle('hasError',true)
  $('notice').hidden=false;$('msg').textContent=s
  $('retry').hidden=!retry;deck.hidden=true
 }
@@ -288,7 +384,8 @@ async function show(n){
   $('writing').src=images[1].src;$('writing').alt=album.data[n].text
   flip.style.transition='none';turn(false);void flip.offsetWidth;flip.style.transition=''
   controls()
-  if(!reduce.matches)move.animate([{opacity:.25,transform:'translateX('+dir*75+'px) rotate('+dir*3+'deg)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
+  if(sealed)prepareLetter()
+  if(!sealed&&!reduce.matches)move.animate([{opacity:.25,transform:'translateX('+dir*75+'px) rotate('+dir*3+'deg)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})
   for(const j of [n+1,n-1])if(album.dict[j]&&album.dict[j]!==album.dict[n])group(j).catch(()=>{})
  }catch(e){if(run===seq)notice('这张照片还没加载好。',true)}
  finally{clearTimeout(loading)}
@@ -351,7 +448,7 @@ function release(e){
 stage.onpointerup=stage.onpointercancel=release
 deck.onclick=e=>{if(!blocked||!e.detail)turn(!back)}
 window.addEventListener('keydown',e=>{
- if(gallery.open||view.open||$("musicBox").open||!album||e.altKey||e.ctrlKey||e.metaKey)return
+ if(sealed||gallery.open||view.open||$("musicBox").open||!album||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowRight')show(target+1)
  if(e.key==='ArrowLeft')show(target-1)
  if(e.key==='Home')show(0)
