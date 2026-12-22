@@ -134,7 +134,7 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 </div></div></div></div>
 <footer><nav aria-label="切换照片">
 <button class="round" id="prev" aria-label="上一张" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke-width="2.4"/></svg></button>
-<div id="num" aria-live="polite"><span id="nr">01</span><i>/</i><span>93</span></div>
+<div id="num" aria-live="polite"><span id="nr">01</span><i>/</i><span id="total">93</span></div>
 <button class="round" id="next" aria-label="下一张" disabled><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.4"/></svg></button>
 </nav></footer>
 </main>
@@ -153,7 +153,7 @@ async function read(name){
  let bytes
  if(packed)bytes=b64(packed[name])
  else{
-  const res=await fetch(name+'.bin',{referrerPolicy:'no-referrer'})
+  const res=await fetch(name+'.bin',{cache:'no-cache',referrerPolicy:'no-referrer'})
   if(!res.ok)throw Error('Fetch '+res.status)
   bytes=new Uint8Array(await res.arrayBuffer())
  }
@@ -198,12 +198,12 @@ function turn(on){
 }
 function controls(){
  $('prev').disabled=target===0
- $('next').disabled=target===92
+ $('next').disabled=target===album.data.length-1
  $('zoom').disabled=!ready
  $('nr').textContent=String(target+1).padStart(2,'0')
 }
 async function show(n){
- if(!album||n<0||n>=93)return
+ if(!album||n<0||n>=album.data.length)return
  const run=++seq,dir=Math.sign(n-idx)
  target=n;ready=false;controls()
  const loading=setTimeout(()=>{if(seq===run)notice('正在取出照片…',false)},400)
@@ -227,7 +227,7 @@ async function openBook(){
  if(!window.crypto?.subtle)return notice('请用 Safari 或 Chrome 打开完整链接。',false)
  try{
   key=await crypto.subtle.importKey('raw',b64(secret),'AES-GCM',false,['decrypt'])
-  album=await read('album');$('to').src=pic(album.to);$('sign').src=pic(album.sign)
+  album=await read('album');$('total').textContent=album.data.length;$('to').src=pic(album.to);$('sign').src=pic(album.sign)
   $('all').disabled=false;show(0)
  }catch(e){notice(e.name==='OperationError'?'请检查链接是否复制完整。':'相册暂时没有加载好。',true)}
 }
@@ -284,7 +284,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')show(target+1)
  if(e.key==='ArrowLeft')show(target-1)
  if(e.key==='Home')show(0)
- if(e.key==='End')show(92)
+ if(e.key==='End')show(album.data.length-1)
  if(e.key==='Escape')turn(false)
  if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();turn(!back)}
 })
