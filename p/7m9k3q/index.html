@@ -89,11 +89,59 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 }
 @media(max-height:540px){main{grid-template-rows:55px 1fr 62px}#deck{--edge:7px;--cap:32px}.tape{height:18px}.hint img{max-height:18px;width:auto}.hint svg{width:22px}.round,header button{width:38px!important;height:38px!important}.logo{height:90%}.sky{opacity:.6}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.music{position:absolute;left:calc(max(0px, (100% - 1100px)/2) + clamp(16px,4vw,54px));display:flex;align-items:center;gap:9px;max-width:min(26vw,280px);padding:4px 14px 4px 4px;background:#fffdf5e8;border-radius:40px;box-shadow:0 2px 2px #19365620,0 4px 12px #35557912;line-height:1.3;font-size:14px}
+#compact,.track-title,.songname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vinyl{flex:none;position:relative;display:grid;place-items:center;width:38px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#213b59 0 2px,#344e69 2.6px 3px);box-shadow:inset 0 0 0 1px #203953,0 2px 5px #2d435531;isolation:isolate}
+.vinyl:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 23deg,#ffffff00,#fff4 8%,transparent 14% 50%,#fff4 58%,transparent 64%);animation:spin 5s linear infinite paused}
+.vinyl:after{content:"";position:absolute;inset:22%;border-radius:50%;background:#f7aa9b;box-shadow:0 0 0 1px #202f4c}
+.vinyl svg{color:#1e3752;z-index:1;width:41%;position:relative;stroke-width:2.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.running .vinyl:before{animation-play-state:running}
+.running .music .vinyl:after{background:#ffdb7a}
+@media(prefers-reduced-motion:reduce){.vinyl:before{animation:none}}
+@media(max-width:680px),(max-height:540px){
+ .music{padding:3px;left:max(10px,env(safe-area-inset-left))}#compact{display:none}
+ .vinyl{width:34px}
+}
+@media(max-width:380px){nav{gap:14px}nav .round{width:42px;height:42px}#num{gap:8px}.music{left:8px}}
+#musicBox{width:min(92vw,394px);padding:0 21px 18px;max-height:88vh;max-height:88dvh}
+#musicBox .bar{padding:10px 0 6px}
+#musicBox .close{box-shadow:none;background:#eaf0f4;width:36px;height:36px;font-size:24px}
+#musicBox .bar b{font-size:17px}
+#musicBox .vinyl{width:76px;margin:8px auto 15px}
+#musicBox .vinyl svg{width:34%}
+#musicBox .vinyl:after{inset:25%}
+.musiccopy,#playError{font-size:14px;text-align:center;color:#53677b;line-height:1.65;margin:12px 0 0}
+#playError{color:#9c3b34}
+#titleTrack{text-align:center;font-size:17px;font-weight:600;margin:0 0 13px}
+.playerRow,.timeline,.lineup,.song{display:flex;align-items:center}
+.timeline{gap:10px;font:13px/1.3 ui-monospace,monospace}
+#seek{min-width:0;flex:1;width:100%;height:28px;accent-color:var(--ink);margin:0;cursor:pointer}
+.playerRow{justify-content:center;gap:18px;position:relative;margin:6px 0 14px}
+.playerRow button,.song button,.lineup button{display:grid;place-items:center;min-height:42px;min-width:40px}
+.playerRow svg{width:22px;height:22px;stroke-width:1.7}
+#toggleAudio{background:var(--ink);color:#fffdf6;width:48px;height:48px;border-radius:50%}
+#repeatAudio{position:absolute;right:0;color:#597086}
+#repeatAudio[aria-pressed=true]{color:#a84639;background:#ffede4;border-radius:50%}
+#repeatAudio svg{width:19px}
+#selectMusic{display:flex;align-items:center;gap:7px;justify-content:center;width:100%;padding:12px 16px;border-radius:22px;background:var(--ink);color:white;font-size:16px}
+#selectMusic svg{width:18px;height:18px}
+#musicBox.hasMusic #selectMusic{background:#e6eff6;color:var(--ink);padding:10px}
+#queue{max-height:min(26vh,216px);overflow-y:auto;margin-bottom:12px;overscroll-behavior:contain}
+.lineup{font-size:14px;justify-content:space-between;padding-top:6px;border-top:1px dashed #adc0d2}
+.lineup button{color:#53677b}
+.song{border-radius:9px;margin:2px 0}
+.song[aria-current=true]{background:#ffe9de;color:#793634}
+.song .songname{display:block;text-align:left;flex:1;padding:0 9px;min-width:0;font-size:15px}
+.song .remove{font-size:20px}
+#musicBox button:focus-visible{outline-offset:0}
+@media(max-height:580px){#musicBox .vinyl{display:none}#musicBox{max-height:95dvh}#musicBox .bar{position:static}}
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
+<symbol id="noteIcon" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.4" fill="currentColor"/></symbol>
 <symbol id="ghost" viewBox="0 0 84 86">
 <path d="M9 70C15 48 5 14 34 9Q63 4 69 38Q70 55 79 65C82 74 67 82 57 70Q48 86 36 73C25 83 6 82 9 70Z" fill="#fffef8" stroke-width="3.5"/>
 <path d="M29 38v4m19-5v4" stroke-width="5.5"/><path d="M35 46q5 6 9-1" stroke-width="2.5"/>
@@ -132,7 +180,9 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 <div class="sign"><img id="sign" alt=""><svg viewBox="0 0 40 36"><use href="#heart"/></svg></div>
 </div>
 </div></div></div></div>
-<footer><nav aria-label="切换照片">
+<footer>
+<button id="music" class="music" title="音乐播放器" aria-label="音乐播放器" aria-haspopup="dialog" disabled><span class="vinyl" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#noteIcon"/></svg></span><span id="compact">音乐</span></button>
+<nav aria-label="切换照片">
 <button class="round" id="prev" aria-label="上一张" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke-width="2.4"/></svg></button>
 <div id="num" aria-live="polite"><span id="nr">01</span><i>/</i><span id="total">99</span></div>
 <button class="round" id="next" aria-label="下一张" disabled><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.4"/></svg></button>
@@ -140,6 +190,27 @@ main{grid-template-rows:14% 1fr 16%}header button{width:40px!important;height:40
 </main>
 <dialog id="gallery" aria-label="全部照片"><div class="bar"><b>全部照片</b><button class="round close" aria-label="关闭目录">×</button></div><div id="grid"></div></dialog>
 <dialog id="view" aria-label="查看大图"><img id="big" alt="放大的照片"><button class="round close" aria-label="关闭大图">×</button></dialog>
+<dialog id="musicBox" aria-label="音乐播放器">
+ <div class="bar"><b>随身听</b><button id="hideMusic" class="close" aria-label="收起播放器">×</button></div>
+ <span class="vinyl" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#noteIcon"/></svg></span>
+ <audio id="sound" preload="metadata"></audio>
+ <p class="track-title" id="titleTrack" aria-live="polite">选几首歌，边听边翻</p>
+ <div id="withTracks" hidden>
+  <div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度" disabled><span id="duration">0:00</span></div>
+  <div class="playerRow">
+   <button id="lastSong" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z" fill="currentColor"/></svg></button>
+   <button id="toggleAudio" aria-label="播放"><svg id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8Z"/></svg><svg id="pauseIcon" hidden viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+   <button id="nextSong" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></svg></button>
+   <button id="repeatAudio" aria-label="切换为单曲循环" aria-pressed="false" title="列表循环"><svg viewBox="0 0 24 24"><path d="M3 11V9q0-4 4-4h13m-3-3 3 3-3 3M21 13v2q0 4-4 4H4m3 3-3-3 3-3"/><path id="oneIcon" hidden d="m10.5 11 2-2v6"/></svg></button>
+  </div>
+  <div class="lineup"><span id="countSongs"></span><button id="clearSongs">清空列表</button></div>
+  <div id="queue"></div>
+ </div>
+ <button id="selectMusic"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>添加本地音乐</button>
+ <input type="file" id="musicFiles" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.opus" multiple hidden>
+ <p id="playError" role="status" hidden></p>
+ <p class="musiccopy">可多选，收起播放器后音乐会继续。<br>所选歌曲仅本次播放，不会上传或随链接分享。</p>
+</dialog>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),pic=s=>'data:image/webp;base64,'+s
@@ -228,7 +299,7 @@ async function openBook(){
  try{
   key=await crypto.subtle.importKey('raw',b64(secret),'AES-GCM',false,['decrypt'])
   album=await read('album');$('total').textContent=album.data.length;$('to').src=pic(album.to);$('sign').src=pic(album.sign)
-  $('all').disabled=false;show(0)
+  $('music').disabled=false;$('all').disabled=false;show(0)
  }catch(e){notice(e.name==='OperationError'?'请检查链接是否复制完整。':'相册暂时没有加载好。',true)}
 }
 $('retry').onclick=()=>album?show(target):openBook()
@@ -280,7 +351,7 @@ function release(e){
 stage.onpointerup=stage.onpointercancel=release
 deck.onclick=e=>{if(!blocked||!e.detail)turn(!back)}
 window.addEventListener('keydown',e=>{
- if(gallery.open||view.open||!album||e.altKey||e.ctrlKey||e.metaKey)return
+ if(gallery.open||view.open||$("musicBox").open||!album||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowRight')show(target+1)
  if(e.key==='ArrowLeft')show(target-1)
  if(e.key==='Home')show(0)
@@ -292,4 +363,131 @@ window.addEventListener('resize',layout)
 $('writing').onload=layout
 window.addEventListener('hashchange',()=>location.reload())
 openBook()
+
+function initPlayer(){
+ const box=$('musicBox'),audio=$('sound'),files=$('musicFiles'),queue=$('queue'),seek=$('seek')
+ let tracks=[],current=-1,single=false
+ function format(s){
+  const t=Number.isFinite(s)?Math.floor(Math.max(0,s)):0
+  return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+ }
+ function message(text){
+  $('playError').textContent=text
+  $('playError').hidden=!text
+ }
+ function progress(){
+  const valid=Number.isFinite(audio.duration)&&audio.duration>0
+  seek.disabled=!valid
+  seek.value=valid?Math.round(1000*audio.currentTime/audio.duration):0
+  $('elapsed').textContent=format(audio.currentTime)
+  $('duration').textContent=format(audio.duration)
+  seek.setAttribute('aria-valuetext',format(audio.currentTime)+' / '+format(audio.duration))
+ }
+ function state(){
+  const playing=!!tracks.length&&!audio.paused&&!audio.ended
+  document.body.classList.toggle('running',playing)
+  $('toggleAudio').setAttribute('aria-label',playing?'暂停':'播放')
+  $('playIcon').toggleAttribute('hidden',playing)
+  $('pauseIcon').toggleAttribute('hidden',!playing)
+  $('compact').textContent=tracks[current]?.name||'音乐'
+  $('music').title=tracks[current]?(playing?'正在播放 · ':'已暂停 · ')+tracks[current].name:'音乐播放器'
+ }
+ function list(){
+  box.classList.toggle('hasMusic',!!tracks.length)
+  $('withTracks').hidden=!tracks.length
+  $('titleTrack').textContent=tracks[current]?.name||'选几首歌，边听边翻'
+  $('countSongs').textContent=tracks.length+' 首 · '+(single?'单曲循环':'列表循环')
+  $('lastSong').disabled=$('nextSong').disabled=tracks.length<2
+  audio.loop=single||tracks.length===1
+  queue.replaceChildren(...tracks.map((t,i)=>{
+   const row=document.createElement('div'),title=document.createElement('button'),remove=document.createElement('button')
+   row.className='song'
+   row.setAttribute('aria-current',i===current)
+   title.className='songname'
+   title.textContent=String(i+1).padStart(2,'0')+'　'+t.name
+   title.title=t.name
+   title.onclick=()=>i===current?toggle():choose(i,true)
+   remove.className='remove';remove.textContent='×'
+   remove.setAttribute('aria-label','移除 '+t.name)
+   remove.onclick=()=>{
+    const running=!audio.paused
+    const [old]=tracks.splice(i,1)
+    if(i===current)choose(tracks.length?i%tracks.length:-1,running)
+    else{if(i<current)current--;list()}
+    URL.revokeObjectURL(old.url)
+   }
+   row.append(title,remove)
+   return row
+  }))
+  state()
+ }
+ async function play(){
+  const track=tracks[current]
+  message('')
+  try{await audio.play()}
+  catch(e){
+   if(track===tracks[current]&&e.name!=='AbortError'){
+    message(e.name==='NotAllowedError'?'请轻点播放按钮开始收听。':'这首歌无法播放，请换一首或改用 MP3。')
+    state()
+   }
+  }
+ }
+ function choose(i,start){
+  audio.pause()
+  message('')
+  current=i
+  if(i<0){audio.removeAttribute('src');audio.load()}
+  else audio.src=tracks[i].url
+  list();progress()
+  if(i>=0&&start)play()
+ }
+ function toggle(){
+  if(!tracks.length)return
+  if(audio.paused){if(audio.error)audio.load();play()}
+  else audio.pause()
+ }
+ $('music').onclick=()=>box.showModal()
+ $('hideMusic').onclick=()=>box.close()
+ box.addEventListener('click',e=>{
+  if(e.target!==box)return
+  const r=box.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()
+ })
+ $('selectMusic').onclick=()=>files.click()
+ files.onchange=()=>{
+  const selected=Array.from(files.files);files.value=''
+  if(!selected.length)return
+  const added=selected.filter(f=>f.size>0&&(/^audio\//i.test(f.type)||/\.(mp3|m4a|aac|ogg|flac|wav|opus)$/i.test(f.name)))
+  if(!added.length){message('请选择可播放的音频文件，例如 MP3 或 M4A。');return}
+  message('')
+  tracks.push(...added.map(f=>({name:f.name.replace(/\.[^.]+$/,'')||f.name,url:URL.createObjectURL(f)})))
+  if(current===-1)choose(0,false)
+  else list()
+  if(added.length!==selected.length)message('已略过空文件或非音频文件。')
+ }
+ $('clearSongs').onclick=()=>{
+  const old=tracks;tracks=[]
+  choose(-1,false)
+  old.forEach(t=>URL.revokeObjectURL(t.url))
+ }
+ $('toggleAudio').onclick=toggle
+ $('lastSong').onclick=()=>choose((current+tracks.length-1)%tracks.length,true)
+ $('nextSong').onclick=()=>choose((current+1)%tracks.length,true)
+ $('repeatAudio').onclick=()=>{
+  single=!single
+  $('oneIcon').toggleAttribute('hidden',!single)
+  $('repeatAudio').setAttribute('aria-pressed',single)
+  $('repeatAudio').setAttribute('aria-label',single?'切换为列表循环':'切换为单曲循环')
+  $('repeatAudio').title=single?'单曲循环':'列表循环'
+  list()
+ }
+ seek.oninput=()=>{if(!seek.disabled)audio.currentTime=Number(seek.value)*audio.duration/1000}
+ audio.addEventListener('ended',()=>{if(tracks.length)choose(single?current:(current+1)%tracks.length,true)})
+ for(const event of ['loadedmetadata','durationchange','timeupdate','emptied'])audio.addEventListener(event,progress)
+ for(const event of ['play','pause','playing'])audio.addEventListener(event,state)
+ audio.addEventListener('error',()=>{
+  if(audio.error&&tracks.length){message('这首歌无法播放，请换一首或改用 MP3。');state()}
+ })
+}
+initPlayer()
 </script></body></html>
